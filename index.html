@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>せんたくナビ Ver6</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="logo">🫧</div>
+  <div>
+    <h1>せんたくナビ</h1>
+    <p></p>
+  </div>
+</header>
+
+<div class="searchWrap">
+<input id="search" placeholder="メーカー・型番・機能で検索">
+</div>
+<div class="sectionTitle">
+おすすめ条件
+</div>
+
+<div class="chips">
+
+<button onclick="quickFilter('single')">
+一人暮らし
+</button>
+
+<button onclick="quickFilter('couple')">
+二人暮らし
+</button>
+
+<button onclick="quickFilter('family')">
+ファミリー
+</button>
+
+<button onclick="quickFilter('worker')">
+共働き
+</button>
+
+<button onclick="quickFilter('dry')">
+乾燥重視
+</button>
+
+<button onclick="quickFilter('price')">
+価格重視
+</button>
+
+</div>
+
+<div class="sectionTitle">タイプ</div>
+<div class="sectionTitle">
+メーカー
+</div>
+
+<div class="chips">
+
+<button onclick="filterMaker('all')">
+すべて
+</button>
+
+<button onclick="filterMaker('Panasonic')">
+Panasonic
+</button>
+
+<button onclick="filterMaker('日立')">
+日立
+</button>
+
+<button onclick="filterMaker('東芝')">
+東芝
+</button>
+
+<button onclick="filterMaker('シャープ')">
+シャープ
+</button>
+
+</div>
+<div class="chips">
+<button onclick="filterType('all')">すべて</button>
+<button onclick="filterType('ドラム')">ドラム式</button>
+<button onclick="filterType('縦型')">縦型</button>
+</div>
+
+<div class="sectionTitle">お客様タイプ</div>
+<div class="chips">
+<button>一人暮らし</button>
+<button>二人暮らし</button>
+<button>ファミリー</button>
+<button>共働き</button>
+<button>予算重視</button>
+<button>ハイエンド</button>
+</div>
+
+<div id="products"></div>
+<!-- 比較ページ -->
+<div id="comparePage" class="hidden">
+
+  <div class="card">
+    <h2>比較表</h2>
+    <div id="compareTable"></div>
+  </div>
+
+</div>
+
+<!-- AI相談 -->
+<div id="aiPage" class="hidden">
+
+  <div class="card">
+
+    <h2>AI相談</h2>
+
+  <textarea
+id="aiQuestion"
+placeholder="例：4人家族、乾燥を毎日使う、予算30万円"
+style="
+width:100%;
+height:120px;
+padding:14px;
+border:1px solid #d1d5db;
+border-radius:16px;
+font-size:16px;
+resize:none;
+box-sizing:border-box;
+margin-bottom:12px;">
+</textarea>
+
+<button class="addBtn"
+onclick="askAI()">
+送信
+</button>
+
+    <br><br>
+
+    <div id="aiAnswer" class="card">
+    回答がここに表示されます
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 用語集 -->
+<div id="glossaryPage" class="hidden">
+
+  <div class="card">
+
+    <h2>用語集</h2>
+
+    <p><b>ヒートポンプ</b></p>
+    <p>低温乾燥で省エネ性能が高い乾燥方式です。</p>
+
+    <hr>
+
+    <p><b>風アイロン</b></p>
+    <p>日立独自のシワ低減乾燥技術です。</p>
+
+    <hr>
+
+    <p><b>自動投入</b></p>
+    <p>洗剤・柔軟剤を自動投入します。</p>
+
+  </div>
+
+</div>
+
+<!-- 搬入診断 -->
+<div id="installPage" class="hidden">
+
+  <div class="card">
+
+    <h2>搬入診断(搬入経路も含めて最小の数値を入力)</h2>
+
+    <input id="panWidth" placeholder="幅(mm)">
+
+<br><br>
+
+<input id="panDepth" placeholder="奥行(mm)">
+
+<br><br>
+
+<input id="tapHeight" placeholder="蛇口高さ(mm)">
+
+<br><br>
+
+<button class="addBtn"
+onclick="checkInstall()">
+
+診断
+
+</button>
+
+<br><br>
+
+<div id="installResult"></div>
+    <br><br>
+
+    <button class="addBtn">
+      診断
+    </button>
+
+  </div>
+
+</div>
+<!-- 比較ページ -->
+<div id="comparePage" class="hidden">
+
+<h2 style="padding:16px">比較表</h2>
+
+<div id="compareTable"></div>
+
+</div>
+
+<!-- AI相談 -->
+<div id="aiPage" class="hidden">
+
+<div class="card">
+
+<h2>AI相談</h2>
+
+<textarea
+id="aiQuestion"
+style="
+width:100%;
+height:120px;
+padding:12px;
+border-radius:12px;
+border:1px solid #ddd;"
+placeholder="お客様の相談内容を入力">
+</textarea>
+
+<button class="addBtn">
+送信
+</button>
+
+<div class="card">
+回答がここに表示されます
+</div>
+
+</div>
+
+</div>
+
+<!-- 用語集 -->
+<div id="glossaryPage" class="hidden">
+
+<div class="card">
+
+<h2>用語集</h2>
+
+<p>
+ヒートポンプ
+</p>
+
+<p>
+低温乾燥で省エネ。
+</p>
+
+<hr>
+
+<p>
+風アイロン
+</p>
+
+<p>
+日立独自のシワ低減乾燥。
+</p>
+
+</div>
+
+</div>
+
+<!-- 搬入診断 -->
+<div id="installPage" class="hidden">
+
+<div class="card">
+
+<h2>搬入診断</h2>
+
+<input
+placeholder="防水パン幅">
+
+<br><br>
+
+<input
+placeholder="防水パン奥行">
+
+<br><br>
+
+<input
+placeholder="蛇口高さ">
+
+<br><br>
+
+<button class="addBtn">
+
+診断
+
+</button>
+
+</div>
+
+</div>
+<div id="compareBar" class="compareBar">
+<span id="compareCount">0台比較中</span>
+<button onclick="showPage('compare')">
+比較表を見る
+</button>
+</div>
+
+
+
+<nav class="bottomNav">
+
+<button onclick="showPage('product')">
+商品
+</button>
+
+<button onclick="showPage('compare')">
+比較
+</button>
+
+<button onclick="showPage('ai')">
+AI相談
+</button>
+
+<button onclick="showPage('glossary')">
+用語集
+</button>
+
+<button onclick="showPage('install')">
+搬入診断
+</button>
+
+
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
